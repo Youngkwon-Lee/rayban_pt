@@ -9,6 +9,9 @@ import MWDATCamera
 @MainActor
 final class StreamViewModel {
 
+#if DEBUG
+    @ObservationIgnored var onWaveFrame: ((UIImage, TimeInterval) -> Void)?
+#endif
     var currentFrame: UIImage? = nil
     var isStreaming = false
     var statusMessage = "대기 중"
@@ -346,6 +349,9 @@ final class StreamViewModel {
     private func handleIncomingFrame(_ image: UIImage?, receivedAt: TimeInterval) {
         currentFrame = image
         if let image {
+#if DEBUG
+            onWaveFrame?(image, receivedAt)
+#endif
             recorder.addFrame(image, receivedAt: receivedAt)
         }
     }

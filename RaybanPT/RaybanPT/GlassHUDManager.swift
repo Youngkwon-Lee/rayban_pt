@@ -131,6 +131,12 @@ final class GlassHUDManager {
                     switch state {
                     case .started:
                         self.isDisplayConnected = true
+#if DEBUG
+                        if WaveLink.environment?.automatic == true {
+                            await self.showRobot("Wave Studio", "컵을 가리켜 보세요")
+                            continue
+                        }
+#endif
                         self.startCommandPolling()
                         await self.pushHUD()
                     case .stopping, .stopped:
@@ -348,7 +354,25 @@ final class GlassHUDManager {
         activePatient == nil ? .standby : .ready
     }
 
+#if DEBUG
+    func showRobot(_ title: String, _ detail: String) async {
+        guard let display, isDisplayConnected else {
+            print("BOLD_STATUS hud-unavailable")
+            return
+        }
+        do {
+            try await display.send(buildInfoCard(title: title, body: detail))
+            print("BOLD_STATUS hud-sent")
+        } catch {
+            print("BOLD_STATUS hud-error")
+        }
+    }
+#endif
+
     private func pushHUD() async {
+#if DEBUG
+        if WaveLink.environment?.automatic == true { return }
+#endif
         if isSimulated {
             demoHUDSummary = buildDemoSummary()
         } else if let display, isDisplayConnected {

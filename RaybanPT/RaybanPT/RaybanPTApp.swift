@@ -361,12 +361,37 @@ struct RaybanPTApp: App {
 
     var body: some Scene {
         WindowGroup {
-            M2_TestView()
+            Group {
+#if DEBUG
+                if let link = WaveLink.environment {
+                    WaveCamera(link: link)
+                } else {
+                    M2_TestView()
+                }
+#else
+                M2_TestView()
+#endif
+            }
                 .environment(deviceManager)
                 .onAppear {
                     deviceManager.start()
                 }
                 .onOpenURL { url in
+#if DEBUG
+                    if WaveLink.environment != nil {
+                        Task { @MainActor in
+                            do {
+                                let handled = try await Wearables.shared.handleUrl(url)
+                                print(handled ? "BOLD_STATUS callback-accepted" : "BOLD_STATUS callback-unrecognized")
+                                if !handled { deviceManager.statusMessage = "Meta AI 등록 응답을 확인하지 못했습니다" }
+                            } catch {
+                                print("BOLD_STATUS callback-error", (error as NSError).code)
+                                deviceManager.statusMessage = "Meta AI 등록 응답 오류 · 다시 연결하세요"
+                            }
+                        }
+                        return
+                    }
+#endif
                     if GlassPTPairingLink.handle(url) {
                         return
                     }

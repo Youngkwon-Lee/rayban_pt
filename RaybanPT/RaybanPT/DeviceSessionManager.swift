@@ -68,8 +68,13 @@ final class DeviceSessionManager {
         }
     }
 
-    private func beginRegistrationIfReady() {
-        guard registrationState == .available, !isRegistrationRequestInFlight else { return }
+    private func beginRegistrationIfReady(manual: Bool = false) {
+#if DEBUG
+        // The wave test must remain on screen until the user requests the Meta handoff.
+        if !manual && WaveLink.environment != nil { return }
+#endif
+        guard !isRegistrationRequestInFlight,
+              registrationState == .available || (manual && registrationState == .registering) else { return }
         isRegistrationRequestInFlight = true
 
         Task {
@@ -86,6 +91,25 @@ final class DeviceSessionManager {
             }
         }
     }
+
+#if DEBUG
+    func retryWaveRegistration() {
+        guard WaveLink.environment != nil else { return }
+        let state = wearables.registrationState
+        updateRegistrationState(state)
+        switch state {
+        case .available, .registering:
+            if isRegistrationRequestInFlight {
+                statusMessage = "이전 등록 요청을 기다리고 있습니다"
+                return
+            }
+            print("BOLD_STATUS registration-request")
+            beginRegistrationIfReady(manual: true)
+        case .registered: retryConnection()
+        default: openMetaAIForConnection()
+        }
+    }
+#endif
 
     private func observeDevices() {
         let current = wearables.devices
