@@ -180,7 +180,7 @@ def main() -> None:
         bridge_core.PILOT_CAPTURE_MODE = False
 
         text = (
-            "환자 김민수 010-1234-5678 test@example.com 900101-1234567 "
+            "환자 홍길동 010-1234-5678 test@example.com 900101-1234567 "
             "MRN:ABCD1234 보행 불안정, 통증 6점"
         )
         ingest = client.post(
@@ -208,7 +208,7 @@ def main() -> None:
             event_detail["owner_provider_person_id"] == SMOKE_PROVIDER_PERSON_ID,
             "event provider scope should persist",
         )
-        for token in ["010-1234-5678", "test@example.com", "900101-1234567", "ABCD1234", "김민수"]:
+        for token in ["010-1234-5678", "test@example.com", "900101-1234567", "ABCD1234", "홍길동"]:
             require(token not in raw_text, f"PHI token was not redacted: {token}")
         for token in ["[REDACTED_PHONE]", "[REDACTED_EMAIL]", "[REDACTED_RRN]", "[REDACTED_ID]"]:
             require(token in raw_text, f"missing redaction marker: {token}")

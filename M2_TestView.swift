@@ -3,7 +3,7 @@ import UniformTypeIdentifiers
 
 struct M2_TestView: View {
     @StateObject private var vm: AdapterViewModel
-    @State private var textInput: String = "환아 김민수 MRN:12345678 보행 불안정, 통증 6점"
+    @State private var textInput: String = "[예시] 환아 홍길동 MRN:TEST-0001 보행 불안정, 통증 6점"
     @State private var selectedAudioURL: URL?
     @State private var showImporter = false
 

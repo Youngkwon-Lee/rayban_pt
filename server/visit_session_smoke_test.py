@@ -233,7 +233,7 @@ def exercise_remote_visit_candidate() -> None:
                         "note_format": "progress",
                         "status": "draft",
                         "approval_status": "pending",
-                        "objective": "환자 김민수 010-1234-5678 기립 유지 20초, 후반부 체간 흔들림 관찰",
+                        "objective": "환자 홍길동 010-1234-5678 기립 유지 20초, 후반부 체간 흔들림 관찰",
                         "assessment": "체간 안정성 저하와 피로 누적 소견",
                         "plan": "기립 유지 훈련",
                         "note_content": "S/O/A/P draft",
@@ -291,7 +291,7 @@ def exercise_remote_visit_candidate() -> None:
             require("미승인 확인" in preview["cue"], "candidate preview should include pending-note flag")
             require(any("체간 안정성 저하" in line for line in preview["lines"]), "candidate preview should include note snippet")
             require(any("Assist Level mod assist" in line for line in preview["lines"]), "candidate preview should include observation snippet")
-            require("김민수" not in json.dumps(preview, ensure_ascii=False), "candidate preview should redact patient names")
+            require("홍길동" not in json.dumps(preview, ensure_ascii=False), "candidate preview should redact patient names")
             require("010-1234-5678" not in json.dumps(preview, ensure_ascii=False), "candidate preview should redact phones")
 
             start = client.post(

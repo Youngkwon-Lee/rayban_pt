@@ -91,7 +91,7 @@ def legacy_index():
   <div class='card'>
     <h3>텍스트 전송</h3>
     <input id='source' type='text' value='iphone' />
-    <textarea id='text' rows='4'>환아 김민수 MRN:12345678 보행 불안정, 통증 6점</textarea>
+    <textarea id='text' rows='4'>[예시] 환아 홍길동 MRN:TEST-0001 보행 불안정, 통증 6점</textarea>
     <button onclick='sendText()'>POST /ingest</button>
   </div>
 
