@@ -85,7 +85,7 @@ def main() -> None:
                 "event_id": "event-agent-smoke",
                 "mode": "recording",
                 "patient_alias": "P7",
-                "context_summary": "환자 김민수 010-1234-5678 fatigue appears",
+                "context_summary": "환자 홍길동 010-1234-5678 fatigue appears",
                 "risk_flags": ["fatigue"],
                 "update_glass": True,
             },
@@ -93,7 +93,7 @@ def main() -> None:
         require(update.status_code == 200, "cue update should succeed")
         updated = update.json()
         require(updated["glass_state_updated"] is True, "update_glass should update HUD")
-        require("김민수" not in updated["cue"]["body"], "cue body should redact Korean patient name")
+        require("홍길동" not in updated["cue"]["body"], "cue body should redact Korean patient name")
         require("010-1234-5678" not in updated["cue"]["body"], "cue body should redact phone")
 
         state_after = client.get("/glass/state", headers=headers()).json()
